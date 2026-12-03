@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102019">
+
+    <title>IndianFood AI — Know your plate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="#">
+            <i>✳</i>
+            <span>
+                indianfood<span class="lime">.ai</span>
+                <small>SMART NUTRITION</small>
+            </span>
+        </a>
+
+        <p class="side-label">WORKSPACE</p>
+
+        <a class="nav active" href="#analyzer">⌕ &nbsp; Food analyzer</a>
+        <a class="nav" href="#history">◷ &nbsp; Meal history</a>
+        <a class="nav" href="#method">✧ &nbsp; How it works</a>
+
+        <div class="side-foot">
+            <div class="tip">
+                <b>Small choices add up.</b>
+                <p>Understand your plate, one meal at a time.</p>
+            </div>
+
+            <small>STUDENT PROJECT EDITION</small>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HEADER -->
+        <header>
+
+            <div class="mobile-brand">
+                ✳ indianfood<span>.ai</span>
+            </div>
+
+            <div class="crumb">
+                Workspace <span>/</span> <b>Food analyzer</b>
+            </div>
+
+            <div class="status">
+                <i></i>
+                <span id="apiStatus">Connecting...</span>
+            </div>
+
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="analyzer">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    ✦ YOUR PERSONAL FOOD INTELLIGENCE
+                </div>
+
+                <h1>
+                    Know what’s on<br>
+                    your <em>plate.</em>
+                </h1>
+
+                <p>
+                    Discover the nutrition behind every meal.
+                    Search a food or upload a photo to explore
+                    its nutritional profile.
+                </p>
+
+                <div class="pills">
+                    <span>✦ AI-assisted analysis</span>
+                    <span>◈ Nutrition database</span>
+                    <span>⌁ Portion aware</span>
+                </div>
+
+            </div>
+
+            <div class="food-art">
+
+                <div class="plate">
+                    <div class="rice"></div>
+                    <div class="curry"></div>
+                    <div class="greens"></div>
+                    <div class="tomato"></div>
+                </div>
+
+                <label>✦ Eat with awareness</label>
+
+            </div>
+
+        </section>
+
+        <!-- ANALYZER AND RESULTS -->
+        <section class="columns">
+
+            <!-- INPUT PANEL -->
+            <article class="panel input-panel">
+
+                <div class="heading">
+
+                    <div>
+                        <small>01 / INPUT</small>
+                        <h2>What did you eat?</h2>
+                        <p>Choose how you want to identify your food.</p>
+                    </div>
+
+                    <b>✳</b>
+
+                </div>
+
+                <!-- TABS -->
+                <div class="tabs">
+
+                    <button class="tab active" data-tab="text">
+                        ⌕ &nbsp;Type food name
+                    </button>
+
+                    <button class="tab" data-tab="image">
+                        ▧ &nbsp;Upload a photo
+                    </button>
+
+                </div>
+
+                <!-- TEXT ANALYSIS -->
+                <div id="textTab">
+
+                    <label for="foodName">FOOD NAME</label>
+
+                    <div class="search">
+
+                        <span>⌕</span>
+
+                        <input
+                            id="foodName"
+                            type="text"
+                            placeholder="e.g. Masala dosa, paneer, banana..."
+                            autocomplete="off"
+                        >
+
+                        <button id="clear" type="button">×</button>
+
+                    </div>
+
+                    <div id="suggestions"></div>
+
+                    <!-- QUICK FOOD OPTIONS -->
+                    <div class="quick">
+
+                        <small>POPULAR</small>
+
+                        <button type="button" data-food="Idli">Idli</button>
+                        <button type="button" data-food="Paneer">Paneer</button>
+                        <button type="button" data-food="Chapati">Chapati</button>
+                        <button type="button" data-food="Banana">Banana</button>
+
+                    </div>
+
+                    <!-- FOOD PREPARATION -->
+                    <div class="serving">
+
+                        <div>
+
+                            <label for="preparation">FOOD PREPARATION</label>
+
+                            <select id="preparation">
+
+                                <option value="">Automatic selection</option>
+                                <option value="home">Home prepared</option>
+                                <option value="restaurant">Restaurant</option>
+                                <option value="dhaba">Dhaba</option>
+                                <option value="standard">Standard</option>
+
+                            </select>
+
+                        </div>
+
+                        <small>
+                            Choose how<br>
+                            your food was made.
+                        </small>
+
+                    </div>
+
+                    <!-- SERVING SIZE -->
+                    <div class="serving">
+
+                        <div>
+
+                            <label for="grams">SERVING SIZE</label>
+
+                            <div class="grams">
+
+                                <input
+                                    id="grams"
+                                    type="number"
+                                    value="100"
+                                    min="1"
+                                    max="5000"
+                                >
+
+                                <span>grams (g)</span>
+
+                            </div>
+
+                        </div>
+
+                        <small>
+                            Nutrition values scale<br>
+                            with serving size.
+                        </small>
+
+                    </div>
+
+                    <button class="primary" id="analyze" type="button">
+                        Analyze nutrition <b>→</b>
+                    </button>
+
+                </div>
+
+                <!-- IMAGE ANALYSIS -->
+                <div id="imageTab" class="hidden">
+
+                    <label class="drop" id="drop">
+
+                        <input
+                            id="photo"
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                        >
+
+                        <b class="upload-icon">↑</b>
+
+                        <strong>Drop your food photo here</strong>
+
+                        <span>or <u>browse files</u></span>
+
+                        <small>JPG, PNG or WEBP · Max 8 MB</small>
+
+                        <img
+                            id="preview"
+                            class="hidden"
+                            alt="Food preview"
+                        >
+
+                    </label>
+
+                    <div class="serving">
+
+                        <div>
+
+                            <label for="photoGrams">OPTIONAL TOTAL SERVING</label>
+
+                            <div class="grams">
+
+                                <input
+                                    id="photoGrams"
+                                    type="number"
+                                    min="1"
+                                    max="5000"
+                                    placeholder="Auto"
+                                >
+
+                                <span>grams (g)</span>
+
+                            </div>
+
+                        </div>
+
+                        <small>
+                            AI estimates visible<br>
+                            portions.
+                        </small>
+
+                    </div>
+
+                    <button class="primary" id="analyzePhoto" type="button">
+                        Recognize & analyze <b>→</b>
+                    </button>
+
+                    <p class="hint">
+                        Photo recognition requires an AI API key
+                        configured by the developer.
+                    </p>
+
+                </div>
+
+                <div class="privacy">
+                    ▣ &nbsp; Uploaded photos are removed after analysis.
+                </div>
+
+            </article>
+
+            <!-- RESULT PANEL -->
+            <article class="panel result-panel">
+
+                <div class="heading">
+
+                    <div>
+                        <small>02 / YOUR RESULTS</small>
+                        <h2>Nutrition overview</h2>
+                        <p>Your food breakdown will appear here.</p>
+                    </div>
+
+                    <b>◉</b>
+
+                </div>
+
+                <!-- EMPTY STATE -->
+                <div id="empty" class="empty">
+
+                    <div>◌<i>✳</i></div>
+
+                    <b>Your plate, decoded.</b>
+
+                    <p>
+                        Enter a food name or upload a photo
+                        to see calories, macros and more.
+                    </p>
+
+                </div>
+
+                <!-- LOADING STATE -->
+                <div id="loading" class="empty hidden">
+
+                    <div class="spinner"></div>
+
+                    <b>Analyzing your food...</b>
+
+                    <p>Finding the best nutrition match</p>
+
+                </div>
+
+                <!-- RESULTS -->
+                <div id="result" class="hidden">
+
+                    <div class="food-head">
+
+                        <div>
+                            <small id="badge">DATABASE MATCH</small>
+                            <h3 id="foodTitle"></h3>
+                            <p id="foodMeta"></p>
+                        </div>
+
+                        <button id="save" class="save" type="button">＋</button>
+
+                    </div>
+
+                    <!-- CALORIES -->
+                    <div class="calories">
+
+                        <div>
+                            <small>ENERGY</small>
+                            <strong id="calories">0</strong>
+                            <span>kcal</span>
+                        </div>
+
+                        <div class="calorie-ring">
+                            <b id="percent">0%</b>
+                        </div>
+
+                    </div>
+
+                    <!-- MACROS -->
+                    <div class="subhead">
+                        <b>Macronutrients</b>
+                        <small>Amount in this serving</small>
+                    </div>
+
+                    <div class="macro" data-key="protein">
+                        <span>● Protein</span>
+                        <div><i id="pbar"></i></div>
+                        <b id="protein">0 g</b>
+                    </div>
+
+                    <div class="macro" data-key="carbohydrates">
+                        <span>● Carbs</span>
+                        <div><i id="cbar"></i></div>
+                        <b id="carbs">0 g</b>
+                    </div>
+
+                    <div class="macro" data-key="fat">
+                        <span>● Fat</span>
+                        <div><i id="fbar"></i></div>
+                        <b id="fat">0 g</b>
+                    </div>
+
+                    <!-- OTHER NUTRIENTS -->
+                    <div class="subhead">
+                        <b>More nutrients</b>
+                        <small>Per selected serving</small>
+                    </div>
+
+                    <div id="nutrients" class="nutrients"></div>
+
+                    <p id="source" class="source"></p>
+
+                    <button class="secondary" id="another" type="button">
+                        Analyze another food
+                    </button>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- LOWER SECTION -->
+        <section class="lower">
+
+            <!-- MEAL HISTORY -->
+            <article class="panel" id="history">
+
+                <div class="section-head">
+
+                    <div>
+                        <small>YOUR TRACKER</small>
+                        <h2>Recent meals</h2>
+                    </div>
+
+                    <button id="refresh" type="button">Refresh ↻</button>
+
+                </div>
+
+                <div id="logs" class="logs">
+                    Your saved meals will appear here.
+                </div>
+
+            </article>
+
+            <!-- HOW IT WORKS -->
+            <article class="panel method" id="method">
+
+                <small>BUILT WITH PURPOSE</small>
+
+                <h2>More than a calorie counter.</h2>
+
+                <p>
+                    We connect food recognition with structured
+                    nutrition data, so results are grounded in a
+                    food record whenever a match is available.
+                </p>
+
+                <div class="steps">
+
+                    <span>
+                        <i>01</i>
+                        <b>Recognize</b>
+                        <small>Identify food from text or image.</small>
+                    </span>
+
+                    <span>
+                        <i>02</i>
+                        <b>Retrieve</b>
+                        <small>Find the closest food record.</small>
+                    </span>
+
+                    <span>
+                        <i>03</i>
+                        <b>Calculate</b>
+                        <small>Scale nutrients to your portion.</small>
+                    </span>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+
+            <b>✳ indianfood.ai</b>
+
+            <span>
+                Built for smarter everyday food choices · Student project
+            </span>
+
+            <span>
+                *2,000 kcal is a general reference, not a personal target.
+            </span>
+
+        </footer>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/app.js"></script>
+
+</body>
+</html>

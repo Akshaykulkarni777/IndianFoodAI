@@ -1,0 +1,19 @@
+food_name,category,calories,protein,carbohydrates,fat,fibre,sugar,saturated_fat,sodium,calcium,iron,potassium,vitamin_c
+Idli,Breakfast,146,4,30,0.7,1.5,0,0,0,0,0,0,0
+Plain dosa,Breakfast,168,4,29,3.7,1.2,0,0,0,0,0,0,0
+Masala dosa,Breakfast,190,4,28,6.5,2,0,0,0,0,0,0,0
+Chapati,Main course,297,9,52,7.5,7,0,0,0,0,0,0,0
+Cooked white rice,Main course,130,2.7,28.2,0.3,0.4,0,0,0,0,0,0,0
+Dal,Main course,116,7.5,18,2.5,5,0,0,0,0,0,0,0
+Paneer,Dairy,265,18.3,1.2,20.8,0,0,0,0,0,0,0,0
+Boiled potato,Vegetables,87,1.9,20.1,0.1,1.8,0,0,0,0,0,0,0
+Banana,Fruits,89,1.1,22.8,0.3,2.6,12.2,0,0,0,0,358,0
+Apple,Fruits,52,0.3,13.8,0.2,2.4,10.4,0,0,0,0,107,4.6
+Boiled egg,Protein,155,12.6,1.1,10.6,0,0,0,0,0,0,0,0
+Milk,Dairy,61,3.2,4.8,3.3,0,0,0,0,113,0,132,0
+Peanuts,Nuts,567,25.8,16.1,49.2,8.5,0,0,0,0,0,0,0
+Chickpeas cooked,Pulses,164,8.9,27.4,2.6,7.6,0,0,0,0,2.9,0,0
+Samosa,Snacks,262,5,31,13,3,0,0,0,0,0,0,0
+Vegetable biryani,Main course,150,3.5,25,4,2,0,0,0,0,0,0,0
+Tomato,Vegetables,18,0.9,3.9,0.2,1.2,0,0,0,0,0,237,13.7
+Spinach,Vegetables,23,2.9,3.6,0.4,2.2,0,0,0,0,2.7,558,0

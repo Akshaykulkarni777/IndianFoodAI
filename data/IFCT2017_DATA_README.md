@@ -1,0 +1,1 @@
+The provided attachment is a DietAI24 research paper, not IFCT2017 data. Add an authorized IFCT-derived CSV here using the schema in the root README. Do not label the sample records as official IFCT values.
